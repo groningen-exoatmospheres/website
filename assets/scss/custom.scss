@@ -402,7 +402,7 @@ body.dark button.exo-chip.is-active { color: #0b1020; }
 .exo-topic-credit { font-size: 0.75rem; color: var(--exo-muted); margin-top: 0.75rem; }
 .exo-topic-credit a { color: inherit; }
 .exo-topic-body { max-width: 760px; margin: 2.5rem auto 0; font-size: 1.06rem; }
-.exo-topic-body p { text-align: left !important; }
+
 .exo-topic-body img { max-width: 100%; border-radius: var(--exo-radius-sm); }
 .exo-related { margin-top: 4rem; }
 
@@ -460,3 +460,23 @@ body.dark button.exo-chip.is-active { color: #0b1020; }
 .exo-photo img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--exo-radius); display: block; }
 .exo-photo figcaption { color: var(--exo-muted); font-size: 0.85rem; margin-top: 0.6rem; }
 @media (max-width: 575.98px) { .exo-photo img { aspect-ratio: 4 / 3; } }
+
+/* ---------------------------------------------------------------------
+   Justified body text — long reading text only (articles, research pages,
+   publication abstracts, profile bios, contact intro). Short UI text
+   (cards, lists, headings, captions, page intros) stays left-aligned.
+   Hyphenation keeps word spacing even on narrow phone screens.
+   --------------------------------------------------------------------- */
+.article-style p,
+.article-style li,
+.article-style blockquote,
+.exo-topic-body p,
+.pub-abstract,
+.pub-abstract p,
+#profile-page .article-style p,
+.wg-contact .col-12 > p {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+}
