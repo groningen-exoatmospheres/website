@@ -480,3 +480,15 @@ body.dark button.exo-chip.is-active { color: #0b1020; }
   hyphens: auto;
   hyphenate-limit-chars: 7 3 3;
 }
+
+/* ---------------------------------------------------------------------
+   One reading width for all long-form text (news articles, publication
+   pages, research topics, contact text): ~78 characters per line.
+   Lists, grids and page headers keep the full page width.
+   Change --exo-read-width to adjust everywhere at once.
+   --------------------------------------------------------------------- */
+:root { --exo-read-width: 800px; }
+.article-container,
+.exo-topic-body { max-width: var(--exo-read-width) !important; margin-left: auto; margin-right: auto; padding-left: 20px; padding-right: 20px; }
+.exo-topic-body { font-size: 1rem; }
+.wg-contact .col-12 > p { max-width: calc(var(--exo-read-width) - 40px); margin-left: auto; margin-right: auto; }
